@@ -116,6 +116,7 @@ body{
   padding:12px 14px; font-size:12.6px; color:#23655F; font-weight:600; line-height:1.5;
 }
 .notice b{color:#174A46}
+.notice .attr{color:inherit; opacity:.7; font-size:11px; text-decoration:underline; text-underline-offset:2px}
 .notice .em{font-size:15px; line-height:1.2}
 
 .next{
@@ -616,7 +617,7 @@ footer b{color:var(--ink2)}
       </div>
       <div class="notice">
         <span class="em" aria-hidden="true">🌦️</span>
-        <span><b>덕정동 4~7℃, 오전 11~12시 이슬비</b> — 하루 강수확률 83%, 내일은 종일 이슬비(96%)예요. 미세먼지 4.0 · 초미세먼지 0.0µg/㎥로 ‘좋음’이에요.</span>
+        <span><b>덕정동 4~7℃, 오전 11~12시 이슬비</b> — 하루 강수확률 83%, 내일은 종일 이슬비(96%)예요. 미세먼지 4.0 · 초미세먼지 0.0µg/㎥로 ‘좋음’이에요<br><a class="attr" href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a> · <a class="attr" href="https://www.airkorea.or.kr/">AirKorea · 한국환경공단</a></span>
       </div>
       <div class="next">
         <p class="nhead">오늘 세 가지</p>
@@ -678,24 +679,6 @@ footer b{color:var(--ink2)}
             <button class="memo-btn" data-key="sch0">메모</button>
           </div>
           <div class="memo-wrap" hidden><textarea data-key="sch0" rows="2" placeholder="오늘 할 일을 적어 두세요"></textarea></div>
-        </article>
-
-        <article class="card" data-cat="schedule" data-id="sch6">
-          <div class="c-head">
-            <span class="ico">🤝</span>
-            <div class="c-title">
-              <h3>율정마을7단지 냉난방기 기부식</h3>
-              <p class="c-sub">12/15(화) 14:00–15:00 · 사할린-한인소통공간</p>
-            </div>
-            <span class="chip c-purple">시청 업무</span>
-          </div>
-          <p class="c-desc">12/8 오전 취소·연기 안내가 와서 <b>12/9 → 12/15(화) 14:00</b>로 옮겨졌어요. 같은 날 <b>08:00 개인 국회토론회</b>가 있어 오전에 서울을 다녀오면 하루가 길어져요.</p>
-          <div class="c-foot">
-            <label class="tick"><input type="checkbox" data-key="sch6"><span>확인함</span></label>
-            <span class="dday" data-date="2026-12-15"></span>
-            <button class="memo-btn" data-key="sch6">메모</button>
-          </div>
-          <div class="memo-wrap" hidden><textarea data-key="sch6" rows="2" placeholder="메모를 남겨 두세요"></textarea></div>
         </article>
 
         <article class="card" data-cat="schedule" data-id="sch7">
@@ -768,6 +751,24 @@ footer b{color:var(--ink2)}
             <button class="memo-btn" data-key="sch5">메모</button>
           </div>
           <div class="memo-wrap" hidden><textarea data-key="sch5" rows="2" placeholder="메모를 남겨 두세요"></textarea></div>
+        </article>
+
+        <article class="card" data-cat="schedule" data-id="sch6">
+          <div class="c-head">
+            <span class="ico">🤝</span>
+            <div class="c-title">
+              <h3>율정마을7단지 냉난방기 기부식</h3>
+              <p class="c-sub">12/15(화) 14:00–15:00 · 사할린-한인소통공간</p>
+            </div>
+            <span class="chip c-purple">시청 업무</span>
+          </div>
+          <p class="c-desc">12/8 오전 취소·연기 안내가 와서 <b>12/9 오후 2시 → 12/15(화) 14:00</b>로 옮겨졌어요. 오전 08:00 국회토론회를 다녀온 뒤 오후에 이어지는 하루가 돼요.</p>
+          <div class="c-foot">
+            <label class="tick"><input type="checkbox" data-key="sch6"><span>확인함</span></label>
+            <span class="dday" data-date="2026-12-15"></span>
+            <button class="memo-btn" data-key="sch6">메모</button>
+          </div>
+          <div class="memo-wrap" hidden><textarea data-key="sch6" rows="2" placeholder="메모를 남겨 두세요"></textarea></div>
         </article>
 
         <article class="card" data-cat="schedule" data-id="sch8">
