@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#F3ECE1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#191411" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="책장" />
+  <title>책장</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" />
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --ground: #F3ECE1;
+      --card: #FBF8F3;
+      --fill: #EAE1D3;
+      --text: #2A211C;
+      --quiet: #736358;
+      --faint: #A39488;
+      --key: #5A3E31;
+      --on-key: #FBF8F3;
+      --accent: #8C5A44;
+      --green: #3A7255;
+      --amber: #A66E2E;
+      --red: #A83E35;
+      --overlay: rgb(26 18 13 / .45);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #191411;
+        --card: #241D18;
+        --fill: rgb(255 245 235 / .08);
+        --text: #F2EAE1;
+        --quiet: #B4A599;
+        --faint: #7E7065;
+        --key: #DFCBB9;
+        --on-key: #1F1814;
+        --accent: #C79276;
+        --green: #6AB88D;
+        --amber: #DFB06E;
+        --red: #E07A70;
+        --overlay: rgb(0 0 0 / .68);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+
+    .glyph {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .app-title {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .btn-key {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--key);
+      color: var(--on-key);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 120ms ease-out;
+    }
+
+    .btn-key:active {
+      transform: scale(.97);
+    }
+
+    /* Warm Summary Card */
+    .summary-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .summary-figure {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .summary-unit {
+      font-family: Pretendard, sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--quiet);
+      margin-left: 4px;
+    }
+
+    .summary-caption {
+      font-size: 13px;
+      color: var(--quiet);
+      margin-top: 4px;
+    }
+
+    .goal-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+
+    .goal-btn:active {
+      transform: scale(.97);
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--fill);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--key);
+      border-radius: 999px;
+      transition: width 200ms ease-out;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-tile {
+      min-height: 44px;
+      background: var(--fill);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 8px;
+      color: var(--text);
+      font-family: inherit;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+
+    .stat-tile:active {
+      transform: scale(.97);
+    }
+
+    .stat-num {
+      display: block;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--quiet);
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      min-width: 0;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--card);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 120ms ease-out;
+    }
+
+    .tab-btn:active {
+      transform: scale(.97);
+    }
+
+    .tab-btn.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+
+    .search-box {
+      flex: 1 1 200px;
+      min-width: 0;
+      position: relative;
+    }
+
+    .search-box .glyph {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--quiet);
+      pointer-events: none;
+    }
+
+    .search-input {
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      padding: 0 14px 0 40px;
+      border-radius: 999px;
+      border: none;
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--faint);
+    }
+
+    .search-input:focus {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+
+    /* Soft Pastel Book Grid */
+    .book-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .book-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .book-card {
+      background: var(--card);
+      border: none;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 120ms ease-out;
+    }
+
+    .book-card:active {
+      transform: scale(.98);
+    }
+
+    .book-cover {
+      width: 48px;
+      height: 66px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 6px;
+      color: #4A3E36;
+    }
+
+    .book-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .book-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .book-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .state-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--quiet);
+      flex-shrink: 0;
+    }
+
+    .state-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--quiet);
+    }
+
+    .state-dot.reading::before {
+      background: var(--amber);
+    }
+
+    .state-dot.done::before {
+      background: var(--green);
+    }
+
+    .book-author {
+      font-size: 13px;
+      color: var(--quiet);
+      margin: 0 0 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .book-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .book-track {
+      flex: 1;
+      height: 5px;
+      background: var(--fill);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .book-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .book-pct {
+      font-size: 12px;
+      color: var(--quiet);
+      font-weight: 600;
+      min-width: 74px;
+      text-align: right;
+    }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--quiet);
+      font-size: 14px;
+    }
+
+    /* Sheets / Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 28px rgb(0 0 0 / .14);
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin: 0;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+
+    .sheet-sub {
+      font-size: 13px;
+      color: var(--quiet);
+      margin: 3px 0 0;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: var(--fill);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 120ms ease-out;
+    }
+
+    .icon-btn:active {
+      transform: scale(.95);
+    }
+
+    .status-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      min-height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--fill);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+
+    .status-pill:active {
+      transform: scale(.97);
+    }
+
+    .status-pill.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+
+    .fill-panel {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .page-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .page-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .num-input {
+      appearance: none;
+      width: 72px;
+      min-height: 44px;
+      padding: 0 8px;
+      border-radius: 12px;
+      border: none;
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+    }
+
+    .num-input:focus {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+
+    .quick-pages {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quick-btn {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+
+    .quick-btn:active {
+      transform: scale(.97);
+    }
+
+    .section-h {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      margin: 16px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quote-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .quote-card {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .quote-text {
+      font-size: 14.5px;
+      line-height: 1.5;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .quote-del {
+      min-width: 36px;
+      min-height: 36px;
+      border: none;
+      background: none;
+      color: var(--quiet);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .textarea, .text-input {
+      appearance: none;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+
+    .textarea:focus, .text-input:focus {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+
+    .textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .row-end {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-danger {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--fill);
+      color: var(--red);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+      margin: 12px 0 6px;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 10px;
+      margin: 8px 0 14px;
+    }
+
+    .swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+
+    .swatch.active {
+      box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--key);
+      transform: scale(1.06);
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--key);
+      color: var(--on-key);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 200;
+      transition: transform 200ms ease-out;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Inline icon symbols (standalone copy of the Pickle mini-app glyphs) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="glyph-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+      <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
+      <symbol id="glyph-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+      <symbol id="glyph-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+      <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="wrap">
+    <header class="top-bar">
+      <h1 class="app-title">책장</h1>
+      <button class="btn-key" id="openAddBtn" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+        책 추가
+      </button>
+    </header>
+
+    <section class="summary-card" aria-label="올해 독서 현황">
+      <div class="summary-top">
+        <div>
+          <p class="summary-figure"><span id="heroDone">0</span><span class="summary-unit" id="heroGoal">/ 24권</span></p>
+          <div class="summary-caption" id="heroCaption">올해 완독 목표</div>
+        </div>
+        <button class="goal-btn" id="editGoalBtn" type="button">
+          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+          목표 수정
+        </button>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="goalBar" style="width: 0%"></div>
+      </div>
+      <div class="stats-row">
+        <button class="stat-tile" type="button" data-filter="reading">
+          <span class="stat-num" id="statReading">0</span>
+          <span class="stat-label">읽는 중</span>
+        </button>
+        <button class="stat-tile" type="button" data-filter="done">
+          <span class="stat-num" id="statDone">0</span>
+          <span class="stat-label">완독</span>
+        </button>
+        <button class="stat-tile" type="button" data-filter="wish">
+          <span class="stat-num" id="statWish">0</span>
+          <span class="stat-label">읽고 싶음</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="all">전체</button>
+        <button class="tab-btn" type="button" data-tab="reading">읽는 중</button>
+        <button class="tab-btn" type="button" data-tab="done">완독</button>
+        <button class="tab-btn" type="button" data-tab="wish">읽고 싶음</button>
+      </div>
+      <div class="search-box">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="제목 또는 지은이 검색" />
+      </div>
+    </div>
+
+    <div class="book-grid" id="booksRow"></div>
+  </div>
+
+  <!-- Book Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div>
+          <h3 class="sheet-title" id="dTitle"></h3>
+          <p class="sheet-sub" id="dAuthor"></p>
+        </div>
+        <button class="icon-btn" id="closeDetailBtn" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+
+      <div class="status-pills" id="statusPills">
+        <button class="status-pill" type="button" data-val="wish">읽고 싶음</button>
+        <button class="status-pill" type="button" data-val="reading">읽는 중</button>
+        <button class="status-pill" type="button" data-val="done">완독</button>
+      </div>
+
+      <div class="fill-panel">
+        <div class="page-row">
+          <span>읽은 페이지</span>
+          <div class="page-inputs">
+            <input class="num-input" id="dCurPage" type="number" min="0" />
+            <span>/</span>
+            <input class="num-input" id="dTotPage" type="number" min="1" />
+            <span>p</span>
+          </div>
+        </div>
+        <div class="book-track" style="height:6px;background:var(--card)">
+          <div class="book-fill" id="dProgressBar" style="width:0%"></div>
+        </div>
+        <div class="quick-pages">
+          <button class="quick-btn" type="button" data-delta="10">+10p</button>
+          <button class="quick-btn" type="button" data-delta="30">+30p</button>
+          <button class="quick-btn" type="button" data-delta="50">+50p</button>
+          <button class="quick-btn" type="button" id="markDoneBtn">완독</button>
+        </div>
+      </div>
+
+      <h4 class="section-h">
+        <svg class="glyph" style="width:17px;height:17px" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>
+        남긴 문장 · 메모
+      </h4>
+      <div class="quote-list" id="quoteList"></div>
+      <textarea class="textarea" id="newQuoteInput" placeholder="기억하고 싶은 문장이나 느낌을 적어 두세요"></textarea>
+      <div class="row-end" style="justify-content: space-between; align-items: center;">
+        <button class="btn-danger" id="deleteBookBtn" type="button">삭제</button>
+        <button class="btn-key" style="border-radius:12px" id="saveQuoteBtn" type="button">문장 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Book Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div>
+          <h3 class="sheet-title">새 책 추가</h3>
+          <p class="sheet-sub">책장에 추가할 책 정보를 입력해 주세요</p>
+        </div>
+        <button class="icon-btn" id="closeAddBtn" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+
+      <label class="form-label" for="addTitle">책 제목</label>
+      <input class="text-input" id="addTitle" type="text" placeholder="예: 소년이 온다" />
+
+      <label class="form-label" for="addAuthor">지은이</label>
+      <input class="text-input" id="addAuthor" type="text" placeholder="예: 한강" />
+
+      <label class="form-label" for="addTotal">전체 페이지 수</label>
+      <input class="text-input" id="addTotal" type="number" min="1" value="300" />
+
+      <label class="form-label">표지 파스텔 색</label>
+      <div class="color-swatches" id="colorSwatches"></div>
+
+      <div class="row-end">
+        <button class="btn-key" style="border-radius:12px" id="submitAddBtn" type="button">추가하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Goal Modal -->
+  <div class="modal-backdrop" id="goalModal">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div>
+          <h3 class="sheet-title">올해 독서 목표</h3>
+          <p class="sheet-sub">몇 권 읽기를 목표로 할까요?</p>
+        </div>
+        <button class="icon-btn" id="closeGoalBtn" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <input class="text-input" id="goalInput" type="number" min="1" max="365" />
+      <div class="row-end">
+        <button class="btn-key" style="border-radius:12px" id="saveGoalBtn" type="button">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PALETTE = [
+      '#DCE5DC', // 파스텔 세이지
+      '#EADADF', // 파스텔 더스티 로즈
+      '#D9E2EC', // 파스텔 미스트 블루
+      '#ECE2D0', // 파스텔 웜 샌드
+      '#E3DCEA', // 파스텔 라벤더
+      '#E2E4E6'  // 파스텔 그레이
+    ];
+
+    const DEFAULT_BOOKS = [
+      {
+        id: 'b_zccq',
+        title: '早春晴朗 (조춘청랑) 원작소설',
+        author: '중국어판 외서 · 예스24',
+        status: 'reading',
+        currentPage: 120,
+        totalPage: 360,
+        color: '#DCE5DC',
+        quotes: ['드라마 원작 분위기 그대로 천천히 읽는 중']
+      },
+      {
+        id: 'b_nanhong',
+        title: '조춘청랑 · 난홍 소제목 필사집',
+        author: '메이샨 문구점 (2종)',
+        status: 'reading',
+        currentPage: 45,
+        totalPage: 120,
+        color: '#E3DCEA',
+        quotes: ['병음 보면서 한 문장씩 따라 쓰기']
+      },
+      {
+        id: 'b_kokuho',
+        title: '국보 (상·청춘편 / 하)',
+        author: '요시다 슈이치 · 교보문고',
+        status: 'wish',
+        currentPage: 0,
+        totalPage: 820,
+        color: '#EADADF',
+        quotes: []
+      },
+      {
+        id: 'b_aiempire',
+        title: 'AI 제국: 권력, 자본, 노동',
+        author: '캐런 하오 · 교보문고',
+        status: 'reading',
+        currentPage: 64,
+        totalPage: 400,
+        color: '#D9E2EC',
+        quotes: []
+      },
+      {
+        id: 'b_life',
+        title: '삶은 그대에게 잘해줄 의무가 없다',
+        author: '교보문고 (9월 구매)',
+        status: 'done',
+        currentPage: 280,
+        totalPage: 280,
+        color: '#ECE2D0',
+        quotes: []
+      },
+      {
+        id: 'b_philo',
+        title: '처음 만나는 철학의 세계',
+        author: '교보문고 (9월 구매)',
+        status: 'reading',
+        currentPage: 0,
+        totalPage: 320,
+        color: '#DCE5DC',
+        quotes: []
+      },
+      {
+        id: 'b_forecast',
+        title: '시대예보: 수고인류의 시간',
+        author: '송길영 · 교보문고 (9월 구매)',
+        status: 'reading',
+        currentPage: 0,
+        totalPage: 340,
+        color: '#EADADF',
+        quotes: []
+      },
+      {
+        id: 'b_history',
+        title: '산책길 한국사',
+        author: '교보문고 소장 도서',
+        status: 'done',
+        currentPage: 310,
+        totalPage: 310,
+        color: '#E2E4E6',
+        quotes: []
+      }
+    ];
+
+    const STATUS_LABEL = {
+      reading: '읽는 중',
+      done: '완독',
+      wish: '읽고 싶음'
+    };
+
+    let activeTab = 'all';
+    let searchQuery = '';
+    let selectedBookId = null;
+    let chosenColor = PALETTE[0];
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function getCustomIds() {
+      try {
+        const raw = localStorage.getItem('custom_ids');
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function getBook(id) {
+      const base = DEFAULT_BOOKS.find(b => b.id === id) || null;
+      try {
+        const raw = localStorage.getItem('book:' + id);
+        if (!raw) return base ? { ...base, quotes: [...base.quotes] } : null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.deleted) return null;
+        return base ? { ...base, ...parsed } : parsed;
+      } catch {
+        return base;
+      }
+    }
+
+    function saveBook(book) {
+      localStorage.setItem('book:' + book.id, JSON.stringify(book));
+    }
+
+    function getAllBooks() {
+      const ids = [...DEFAULT_BOOKS.map(b => b.id), ...getCustomIds()];
+      const list = [];
+      ids.forEach(id => {
+        const b = getBook(id);
+        if (b) list.push(b);
+      });
+      return list;
+    }
+
+    function getGoal() {
+      const v = Number(localStorage.getItem('goal:2026'));
+      return v > 0 ? v : 24;
+    }
+
+    function render() {
+      const books = getAllBooks();
+      const readingCnt = books.filter(b => b.status === 'reading').length;
+      const doneCnt = books.filter(b => b.status === 'done').length;
+      const wishCnt = books.filter(b => b.status === 'wish').length;
+      const goal = getGoal();
+
+      document.getElementById('heroDone').textContent = doneCnt;
+      document.getElementById('heroGoal').textContent = `/ ${goal}권`;
+      document.getElementById('heroCaption').textContent = `올해 완독 목표 · 달성률 ${Math.min(100, Math.round((doneCnt / goal) * 100))}%`;
+      document.getElementById('statReading').textContent = readingCnt;
+      document.getElementById('statDone').textContent = doneCnt;
+      document.getElementById('statWish').textContent = wishCnt;
+      document.getElementById('goalBar').style.width = Math.min(100, Math.round((doneCnt / goal) * 100)) + '%';
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = books.filter(b => {
+        if (activeTab !== 'all' && b.status !== activeTab) return false;
+        if (q && !b.title.toLowerCase().includes(q) && !(b.author || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const row = document.getElementById('booksRow');
+      row.innerHTML = '';
+
+      if (filtered.length === 0) {
+        row.innerHTML = '<div class="empty-box">조건에 맞는 책이 없어요. 오른쪽 위에서 새 책을 추가해 보세요.</div>';
+        return;
+      }
+
+      filtered.forEach(b => {
+        const pct = b.totalPage > 0 ? Math.min(100, Math.round((b.currentPage / b.totalPage) * 100)) : 0;
+        const coverColor = PALETTE.includes(b.color) ? b.color : PALETTE[0];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'book-card';
+        btn.innerHTML = `
+          <div class="book-cover" style="background:${coverColor}">
+            <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-book"></use></svg>
+          </div>
+          <div class="book-body">
+            <div class="book-head">
+              <h3 class="book-title"></h3>
+              <span class="state-dot ${b.status}">${STATUS_LABEL[b.status] || '읽는 중'}</span>
+            </div>
+            <p class="book-author"></p>
+            <div class="book-progress-row">
+              <div class="book-track"><div class="book-fill" style="width:${pct}%"></div></div>
+              <span class="book-pct">${b.currentPage}/${b.totalPage}p · ${pct}%</span>
+            </div>
+          </div>
+        `;
+        btn.querySelector('.book-title').textContent = b.title;
+        btn.querySelector('.book-author').textContent = b.author || '지은이 미상';
+        btn.addEventListener('click', () => openDetail(b.id));
+        row.appendChild(btn);
+      });
+    }
+
+    function openDetail(id) {
+      const b = getBook(id);
+      if (!b) return;
+      selectedBookId = id;
+      document.getElementById('dTitle').textContent = b.title;
+      document.getElementById('dAuthor').textContent = b.author || '지은이 미상';
+      document.getElementById('dCurPage').value = b.currentPage;
+      document.getElementById('dTotPage').value = b.totalPage;
+      updateDetailProgress(b);
+
+      document.querySelectorAll('#statusPills .status-pill').forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.val === b.status);
+      });
+
+      renderQuotes(b);
+      document.getElementById('newQuoteInput').value = '';
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function updateDetailProgress(b) {
+      const pct = b.totalPage > 0 ? Math.min(100, Math.round((b.currentPage / b.totalPage) * 100)) : 0;
+      document.getElementById('dProgressBar').style.width = pct + '%';
+    }
+
+    function renderQuotes(b) {
+      const list = document.getElementById('quoteList');
+      list.innerHTML = '';
+      const quotes = b.quotes || [];
+      if (quotes.length === 0) {
+        list.innerHTML = '<div style="font-size:13px;color:var(--quiet);padding:2px;">아직 남긴 문장이 없어요.</div>';
+        return;
+      }
+      quotes.forEach((text, idx) => {
+        const card = document.createElement('div');
+        card.className = 'quote-card';
+        const p = document.createElement('p');
+        p.className = 'quote-text';
+        p.textContent = text;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'quote-del';
+        del.setAttribute('aria-label', '문장 삭제');
+        del.innerHTML = '<svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-trash"></use></svg>';
+        del.addEventListener('click', () => {
+          const cur = getBook(b.id);
+          if (!cur) return;
+          cur.quotes.splice(idx, 1);
+          saveBook(cur);
+          renderQuotes(cur);
+        });
+        card.appendChild(p);
+        card.appendChild(del);
+        list.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(t => t.classList.toggle('active', t === btn));
+        render();
+      });
+    });
+
+    document.querySelectorAll('.stat-tile').forEach(box => {
+      box.addEventListener('click', () => {
+        activeTab = box.dataset.filter;
+        document.querySelectorAll('.tab-btn').forEach(t => t.classList.toggle('active', t.dataset.tab === activeTab));
+        render();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    document.getElementById('closeDetailBtn').addEventListener('click', () => {
+      document.getElementById('detailModal').classList.remove('open');
+    });
+
+    document.querySelectorAll('#statusPills .status-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const b = getBook(selectedBookId);
+        if (!b) return;
+        b.status = pill.dataset.val;
+        if (b.status === 'done') b.currentPage = b.totalPage;
+        saveBook(b);
+        openDetail(b.id);
+        render();
+        if (b.status === 'done') showToast('완독으로 기록했어요');
+      });
+    });
+
+    function commitPages() {
+      const b = getBook(selectedBookId);
+      if (!b) return;
+      const tot = Math.max(1, Number(document.getElementById('dTotPage').value) || b.totalPage);
+      let cur = Math.max(0, Number(document.getElementById('dCurPage').value) || 0);
+      if (cur >= tot) {
+        cur = tot;
+        b.status = 'done';
+      } else if (cur > 0 && b.status === 'wish') {
+        b.status = 'reading';
+      }
+      b.totalPage = tot;
+      b.currentPage = cur;
+      saveBook(b);
+      updateDetailProgress(b);
+      document.querySelectorAll('#statusPills .status-pill').forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.val === b.status);
+      });
+      render();
+    }
+
+    document.getElementById('dCurPage').addEventListener('change', commitPages);
+    document.getElementById('dTotPage').addEventListener('change', commitPages);
+
+    document.querySelectorAll('.quick-btn[data-delta]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const b = getBook(selectedBookId);
+        if (!b) return;
+        const delta = Number(btn.dataset.delta);
+        const next = Math.min(b.totalPage, b.currentPage + delta);
+        document.getElementById('dCurPage').value = next;
+        commitPages();
+        showToast(`+${delta}p 기록했어요`);
+      });
+    });
+
+    document.getElementById('markDoneBtn').addEventListener('click', () => {
+      const b = getBook(selectedBookId);
+      if (!b) return;
+      document.getElementById('dCurPage').value = b.totalPage;
+      commitPages();
+      showToast('완독 축하해요!');
+    });
+
+    document.getElementById('saveQuoteBtn').addEventListener('click', () => {
+      const text = document.getElementById('newQuoteInput').value.trim();
+      if (!text) return;
+      const b = getBook(selectedBookId);
+      if (!b) return;
+      b.quotes = b.quotes || [];
+      b.quotes.push(text);
+      saveBook(b);
+      document.getElementById('newQuoteInput').value = '';
+      renderQuotes(b);
+      showToast('문장을 저장했어요');
+    });
+
+    document.getElementById('deleteBookBtn').addEventListener('click', () => {
+      const b = getBook(selectedBookId);
+      if (!b) return;
+      localStorage.setItem('book:' + b.id, JSON.stringify({ deleted: true }));
+      document.getElementById('detailModal').classList.remove('open');
+      render();
+      showToast('삭제했어요');
+    });
+
+    const swatchWrap = document.getElementById('colorSwatches');
+    PALETTE.forEach((c, i) => {
+      const sw = document.createElement('button');
+      sw.type = 'button';
+      sw.className = 'swatch' + (i === 0 ? ' active' : '');
+      sw.style.background = c;
+      sw.setAttribute('aria-label', '색상 선택');
+      sw.addEventListener('click', () => {
+        chosenColor = c;
+        document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s === sw));
+      });
+      swatchWrap.appendChild(sw);
+    });
+
+    document.getElementById('openAddBtn').addEventListener('click', () => {
+      document.getElementById('addTitle').value = '';
+      document.getElementById('addAuthor').value = '';
+      document.getElementById('addTotal').value = '300';
+      document.getElementById('addModal').classList.add('open');
+    });
+
+    document.getElementById('closeAddBtn').addEventListener('click', () => {
+      document.getElementById('addModal').classList.remove('open');
+    });
+
+    document.getElementById('submitAddBtn').addEventListener('click', () => {
+      const title = document.getElementById('addTitle').value.trim();
+      if (!title) {
+        showToast('책 제목을 입력해 주세요');
+        return;
+      }
+      const author = document.getElementById('addAuthor').value.trim();
+      const totalPage = Math.max(1, Number(document.getElementById('addTotal').value) || 300);
+      const id = 'c_' + Date.now();
+      const newBook = {
+        id,
+        title,
+        author,
+        status: 'reading',
+        currentPage: 0,
+        totalPage,
+        color: chosenColor,
+        quotes: []
+      };
+      const customIds = getCustomIds();
+      customIds.push(id);
+      localStorage.setItem('custom_ids', JSON.stringify(customIds));
+      saveBook(newBook);
+      document.getElementById('addModal').classList.remove('open');
+      render();
+      showToast('책장에 추가했어요');
+    });
+
+    document.getElementById('editGoalBtn').addEventListener('click', () => {
+      document.getElementById('goalInput').value = getGoal();
+      document.getElementById('goalModal').classList.add('open');
+    });
+
+    document.getElementById('closeGoalBtn').addEventListener('click', () => {
+      document.getElementById('goalModal').classList.remove('open');
+    });
+
+    document.getElementById('saveGoalBtn').addEventListener('click', () => {
+      const v = Math.max(1, Number(document.getElementById('goalInput').value) || 24);
+      localStorage.setItem('goal:2026', String(v));
+      document.getElementById('goalModal').classList.remove('open');
+      render();
+      showToast('목표를 수정했어요');
+    });
+
+    ['detailModal', 'addModal', 'goalModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => {
+        if (e.target.id === id) e.target.classList.remove('open');
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
